@@ -1,0 +1,153 @@
+% ManiSparse 风格组会报告模板。使用 XeLaTeX 编译。
+\documentclass[aspectratio=1610]{beamer} % 16:10，与 ManiSparse 一致
+
+% Fandol 字体随 TeX Live / Overleaf 提供，支持中文；英文也可直接输入。
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx,booktabs,multirow}
+\usepackage{caption,subcaption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{Tsinghua}
+
+% ===== 在这里修改报告信息 =====
+% 方括号中的短版本用于底部页脚；花括号中的完整版本显示在封面。
+\title[Presentation Title]{Presentation Title}
+\author[Ji Qi]{Ji Qi}
+\institute[ESAG, Department of Automation, Tsinghua University]{ESAG, Department of Automation, Tsinghua University}
+% 英文日期；也可直接填写固定日期，例如 13 October, 2026。
+\date{\number\day\space\ifcase\month\or January\or February\or March\or April\or May\or June\or July\or August\or September\or October\or November\or December\fi, \number\year}
+% ============================
+
+% 每进入一个 section 自动显示当前目录。若不需要，将下面一整段注释掉，
+% 并替换为 \AtBeginSection[]{}，以覆盖主题文件中的默认设置。
+\AtBeginSection[]{
+  \begin{frame}{Outline}
+    \tableofcontents[currentsection,sectionstyle=show/shaded,subsectionstyle=show/show/hide]
+  \end{frame}
+}
+\AtBeginSubsection[]{} % 不在每个 subsection 前插入目录页
+
+\begin{document}
+% 将图表编号标签设为英文；模板仍支持在正文中输入中文。
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Table}
+
+% 封面：保留原报告的作者、单位和两枚徽章。
+\begin{frame}
+  \titlepage
+  \begin{figure}
+    \centering
+    \begin{subfigure}{0.2\textwidth}
+      \includegraphics[width=\textwidth]{pic/Tsinghua_University_Logo.png}
+    \end{subfigure}
+    \begin{subfigure}{0.2\textwidth}
+      \includegraphics[width=\textwidth]{pic/Department-of-Automation.jpeg}
+    \end{subfigure}
+  \end{figure}
+\end{frame}
+\setcounter{figure}{0} % 封面徽章不计入正文图片编号
+
+\begin{frame}{Outline}
+  \tableofcontents[sectionstyle=show,subsectionstyle=show/shaded/hide]
+\end{frame}
+
+\section{Background}
+\begin{frame}{Background and Research Problem}
+  \begin{exampleblock}{Background}
+    \begin{itemize}
+      \item Introduce the problem and its practical context.
+      \item Use \textbf{bold text} for key concepts and \textcolor{red!70!black}{color} for emphasis.
+    \end{itemize}
+  \end{exampleblock}
+  \begin{exampleblock}{Research Problem}
+    \begin{itemize}
+      \item What are the limitations of existing methods?
+      \item What problem does this work address?
+    \end{itemize}
+  \end{exampleblock}
+\end{frame}
+
+\section{Method}
+\begin{frame}{Problem Formulation}
+  Given observations $\bm{y}$, estimate the variable $\bm{x}$:
+  \begin{equation}
+    \bm{x}^{\star} = \arg\min_{\bm{x}}
+    \left\{\|\bm{y}-A\bm{x}\|_2^2 + \lambda R(\bm{x})\right\}.
+    \label{eq:objective}
+  \end{equation}
+  \begin{itemize}
+    \item $A$ is the observation model and $R(\bm{x})$ is a regularization term.
+    \item Equation~\eqref{eq:objective} defines the objective.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Method Overview}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.46\textwidth}
+      \begin{exampleblock}{Main Steps}
+        \begin{enumerate}
+          \item Process the input data.
+          \item Build the model and optimize the objective.
+          \item Produce and evaluate the results.
+        \end{enumerate}
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \begin{figure}
+        \centering
+        \includegraphics[width=\linewidth]{figures/example.pdf}
+        \caption{Example figure: replace with your method diagram}
+      \end{figure}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{Experiments and Conclusion}
+\begin{frame}{Experimental Results}
+  \begin{table}
+    \centering
+    \caption{Example results (illustrative values)}
+    \begin{tabular}{lcc}
+      \toprule
+      Method & Metric A $\uparrow$ & Metric B $\downarrow$ \\
+      \midrule
+      Baseline & 80.0 & 0.20 \\
+      Proposed method & \textbf{85.0} & \textbf{0.15} \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \begin{itemize}
+    \item Briefly describe the experiment and highlight the main result.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Conclusion and Next Steps}
+  \begin{exampleblock}{Conclusion}
+    \begin{itemize}
+      \item Summarize the problem, method, and main findings.
+    \end{itemize}
+  \end{exampleblock}
+  \begin{exampleblock}{Next Steps}
+    \begin{itemize}
+      \item List open questions or future work.
+    \end{itemize}
+  \end{exampleblock}
+\end{frame}
+
+% 参考文献示例：删除本页时可一并删除 references.bib。
+\begin{frame}[allowframebreaks]{References}
+  Example citation: \cite{vaswani2017attention}.
+  \bibliographystyle{unsrt}
+  \bibliography{references}
+\end{frame}
+
+\begin{frame}
+  \centering
+  {\LARGE Thank you!}\\[0.7em]
+  {\large Questions and Discussion}
+\end{frame}
+
+\end{document}
